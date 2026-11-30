@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>VoxSurfer</title>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_localSystem="true" enable_currentUserHome="false" enable_anywhere="false"/>
+    <allowed-os-versions><os-version min="11.0"/></allowed-os-versions>
+    <choices-outline><line choice="default"/></choices-outline>
+    <choice id="default" visible="false" title="VoxSurfer">
+        <pkg-ref id="com.voxsurfer.audio"/>
+    </choice>
+    <pkg-ref id="com.voxsurfer.audio">VoxSurfer-components.pkg</pkg-ref>
+</installer-gui-script>

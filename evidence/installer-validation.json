@@ -1,0 +1,17 @@
+{
+  "Applications/VoxSurfer.app": {
+    "architectures": "x86_64 arm64",
+    "code_signature_valid": true,
+    "version": "0.1.0"
+  },
+  "Library/Audio/Plug-Ins/VST3/VoxSurfer.vst3": {
+    "architectures": "x86_64 arm64",
+    "code_signature_valid": true,
+    "version": "0.1.0"
+  },
+  "Library/Audio/Plug-Ins/Components/VoxSurfer.component": {
+    "architectures": "x86_64 arm64",
+    "code_signature_valid": true,
+    "version": "0.1.0"
+  }
+}

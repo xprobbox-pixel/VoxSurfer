@@ -1,0 +1,430 @@
+{
+  "reference": "Waves Vocal Rider 16.7.33",
+  "source_root": "/Applications/Waves/Plug-Ins V16/Vocal Rider.bundle/Contents",
+  "kind": "local shipped-resource observation; not runtime behavior",
+  "parameters": [
+    {
+      "name": "PARAM_RIDE_TARGET",
+      "min": "-42.0",
+      "max": "0.0",
+      "default": "-21.0",
+      "units": "dB",
+      "label": "Target",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_PLAYBACK_THRESH",
+      "min": "-12.1",
+      "max": "12",
+      "default": "0.0",
+      "units": "dB",
+      "label": "PBSens",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_RIDE_GAIN_MIN",
+      "min": "-12",
+      "max": "11.0",
+      "default": "-6.0",
+      "units": "dB",
+      "label": "MinRide",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_RIDE_GAIN_MAX",
+      "min": "-11.0",
+      "max": "12.0",
+      "default": "6.0",
+      "units": "dB",
+      "label": "MaxRide",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_RIDE_GAIN_ATTACK",
+      "min": "0.01",
+      "max": "100",
+      "default": "0.35",
+      "units": "ms",
+      "label": "RideAtt",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_RIDE_GAIN_RELEASE",
+      "min": "1.0",
+      "max": "1000",
+      "default": "1000.0",
+      "units": "ms",
+      "label": "RideRel",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_VAD_THRESH",
+      "min": "-12.0",
+      "max": "12.0",
+      "default": "0.0",
+      "units": "dB",
+      "label": "VADThresh",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_VAD_ATT",
+      "min": "0.01",
+      "max": "1000",
+      "default": "0.01",
+      "units": "ms",
+      "label": "VADAtt",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_WEIGHT_HPF_FREQ",
+      "min": "20.0",
+      "max": "2000.0",
+      "default": "100.0",
+      "units": "Hz",
+      "label": "HPFFreq",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_WEIGHT_HPF_GAIN",
+      "min": "-140.0",
+      "max": "0.0",
+      "default": "-18.0",
+      "units": "dB",
+      "label": "HPFGain",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_WEIGHT_LPF_FREQ",
+      "min": "2000.0",
+      "max": "20000.0",
+      "default": "6500.0",
+      "units": "Hz",
+      "label": "LPFFreq",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_WEIGHT_LPF_GAIN",
+      "min": "-140.0",
+      "max": "0.0",
+      "default": "-6.0",
+      "units": "dB",
+      "label": "LPFGain",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_VOCALS_BIAS",
+      "min": "-100.0",
+      "max": "0.0",
+      "default": "-42.0",
+      "units": "dB",
+      "label": "VOCBias",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_VOCALS_RMS_ATTACK",
+      "min": "5.0",
+      "max": "500.0",
+      "default": "10.0",
+      "units": "ms",
+      "label": "VocAtt",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_VOCALS_RMS_RELEASE",
+      "min": "100.0",
+      "max": "10000.0",
+      "default": "1009.0",
+      "units": "ms",
+      "label": "VocRel",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_VOCALS_RMS_HOLD",
+      "min": "200.0",
+      "max": "20001.0",
+      "default": "5000.0",
+      "units": "ms",
+      "label": "VocHold",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_PLAYBACK_BIAS",
+      "min": "-100.0",
+      "max": "0.0",
+      "default": "-42.0",
+      "units": "dB",
+      "label": "PBBias",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_PLAYBACK_RMS_ATTACK",
+      "min": "5.0",
+      "max": "500.0",
+      "default": "105.0",
+      "units": "ms",
+      "label": "PBAtt",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_PLAYBACK_RMS_RELEASE",
+      "min": "100.0",
+      "max": "10000.0",
+      "default": "2013.0",
+      "units": "ms",
+      "label": "PBRel",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_PLAYBACK_RMS_HOLD",
+      "min": "200.0",
+      "max": "20001.0",
+      "default": "5000.0",
+      "units": "ms",
+      "label": "PBHold",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_OUT_GAIN",
+      "min": "-12",
+      "max": "12",
+      "default": "0.0",
+      "units": "dB",
+      "label": "Gain",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_RIDE",
+      "min": "-12.0",
+      "max": "12.0",
+      "default": "0.0",
+      "units": "dB",
+      "label": "Ride",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_VAD",
+      "min": "0.0",
+      "max": "1.0",
+      "default": "0.0",
+      "units": null,
+      "label": "VAD",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_VOICE_LOUDNESS",
+      "min": "-42",
+      "max": "0",
+      "default": "-48",
+      "units": "dB",
+      "label": "Vocals",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_VOICE_LOUDNESS_RIDED",
+      "min": "-60",
+      "max": "0",
+      "default": "-48",
+      "units": "dB",
+      "label": "VocalsRided",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_PLAYBACK_LOUDNESS",
+      "min": "-24",
+      "max": "0",
+      "default": "-24",
+      "units": "dB",
+      "label": "Playback",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_IN_VU_L",
+      "min": "-48",
+      "max": "0",
+      "default": "-48",
+      "units": "dB",
+      "label": "In L",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_IN_VU_R",
+      "min": "-48",
+      "max": "0",
+      "default": "-48",
+      "units": "dB",
+      "label": "In R",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_OUT_VU_L",
+      "min": "-48",
+      "max": "0",
+      "default": "-48",
+      "units": "dB",
+      "label": "Out L",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_OUT_VU_R",
+      "min": "-48",
+      "max": "0",
+      "default": "-48",
+      "units": "dB",
+      "label": "Out R",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_RIDE_AUTOMATION_STATE",
+      "min": "0",
+      "max": "2",
+      "default": "0",
+      "units": null,
+      "label": "Automation",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_PARK_ONOFF",
+      "min": "0",
+      "max": "1",
+      "default": "1",
+      "units": null,
+      "label": "Park",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_PARK_GAIN",
+      "min": "0.02",
+      "max": "0.98",
+      "default": "0.5",
+      "units": null,
+      "label": "ParkGain",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_PARK_ATTACK",
+      "min": "200.0",
+      "max": "20000.0",
+      "default": "1205.0",
+      "units": "ms",
+      "label": "ParkAtt",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_PARK_RELEASE",
+      "min": "200.0",
+      "max": "20000.0",
+      "default": "1205.0",
+      "units": "ms",
+      "label": "ParkRel",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_OUT_GAIN_ATTACK",
+      "min": "0.01",
+      "max": "100",
+      "default": "10.0",
+      "units": "ms",
+      "label": "OutAtt",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_OUT_GAIN_RELEASE",
+      "min": "1.0",
+      "max": "1000",
+      "default": "50.0",
+      "units": "ms",
+      "label": "OutRel",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_USER_RIDE_TOUCH",
+      "min": "0",
+      "max": "1",
+      "default": "0",
+      "units": null,
+      "label": "RideTouch",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_PARK_HOLD",
+      "min": "1.0",
+      "max": "10000.0",
+      "default": "50.0",
+      "units": "ms",
+      "label": "ParkHold",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_RIDE_RANGE",
+      "min": "1.0",
+      "max": "24.0",
+      "default": "24.0",
+      "units": "db",
+      "label": "Range",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_OUT_CLIP",
+      "min": "0",
+      "max": "1",
+      "default": "0",
+      "units": null,
+      "label": "Clip",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_PARK_DB",
+      "min": "-12.0",
+      "max": "12.0",
+      "default": "0.0",
+      "units": "db",
+      "label": "ParkDB",
+      "display_only": true
+    },
+    {
+      "name": "PARAM_RESPONCE",
+      "min": "0",
+      "max": "1",
+      "default": "0",
+      "units": null,
+      "label": "Attack",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_VAD_REL",
+      "min": "0.01",
+      "max": "1000",
+      "default": "0.01",
+      "units": "ms",
+      "label": "VADRel",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_VAD_ABS_THRESH",
+      "min": "-48.0",
+      "max": "-12.0",
+      "default": "-48.0",
+      "units": "dB",
+      "label": "Spill",
+      "display_only": false
+    },
+    {
+      "name": "PARAM_RIDE_GAIN",
+      "min": null,
+      "max": null,
+      "default": null,
+      "units": "dB",
+      "label": "Attenuation",
+      "display_only": true
+    }
+  ],
+  "source_hashes": {
+    "Info.plist": "787d5f6870dc0f86c23b96f064d89bcd53b9d290d51652cf3cbd9b76743bc948",
+    "Resources/ParamXML/1000.xml": "2fdf873ef6285f20e79b8f34743fd298548168b960bbc7fe9e94de10c42575e5",
+    "Resources/GUIXML/1000.xml": "1634169a5aa64ac035d672047918dd24bcbf9fb6523c1a8df1c3d741f8dd612d",
+    "Resources/Presets/1000.xml": "d56866ff7b0d535372caa1f83fe8c1e7942ef8d18e7c20a3c4563b1ebd6f3146",
+    "Resources/ProcessXML/1000.xml": "146bd01d5fad74c467a75b3857b4576def68172cf8ffa6c0fa122d82d4c3f3ce",
+    "Resources/ProcessXML/1001.xml": "f8291723374f6005a79aa13b939f10a2e891b53130abbbce62409ca39f074584",
+    "Resources/AlgXML/1001.xml": "27648a8fa78090de1a334cdce1214d648607fa1cc0158aab449a47700ef9789b"
+  }
+}
