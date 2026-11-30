@@ -1,0 +1,66 @@
+name: Build and package VoxSurfer
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: voxsurfer-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  VOXSURFER_VERSION: 0.1.0
+
+jobs:
+  macos:
+    name: macOS universal AU, VST3 and standalone
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure universal Release build
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release '-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DBUILD_TESTING=ON
+      - name: Build
+        run: cmake --build build --config Release --parallel 3
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Package unsigned installer
+        env:
+          VOXSURFER_REQUIRE_UNIVERSAL: '1'
+        run: bash scripts/package-macos.sh "$PWD/build" "$VOXSURFER_VERSION" "$PWD/dist"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VoxSurfer-macOS-universal
+          path: dist/*.pkg
+          if-no-files-found: error
+          retention-days: 30
+
+  windows:
+    name: Windows x64 VST3 and standalone
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure Release build
+        run: cmake -S . -B build -A x64 -DBUILD_TESTING=ON
+      - name: Build
+        run: cmake --build build --config Release --parallel 3
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Ensure Inno Setup is installed
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed.' }
+          }
+      - name: Package unsigned installer
+        shell: pwsh
+        run: ./scripts/package-windows.ps1 -BuildDir ./build -Version $env:VOXSURFER_VERSION -OutputDir ./dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VoxSurfer-Windows-x64
+          path: dist/*-Setup.exe
+          if-no-files-found: error
+          retention-days: 30

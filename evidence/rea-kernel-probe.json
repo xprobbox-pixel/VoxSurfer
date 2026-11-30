@@ -1,0 +1,645 @@
+{
+  "evidence_id": "ev_2627455a45d01dd20bcb3b14ca285584bf33ea7936b760644b7cf577fe828239",
+  "subject": null,
+  "provider": {
+    "id": "rea-process",
+    "name": "REA process capture",
+    "version": "3"
+  },
+  "analysis_profile": null,
+  "predicate_type": "rea.process-capture",
+  "operation": "capture_process_scenario",
+  "parameters": {
+    "executable_name": "arch",
+    "argument_count": 3,
+    "event_count": 0,
+    "filesystem_observation_path_count": 3,
+    "normalization": {
+      "paths": false,
+      "pids": true,
+      "ports": true,
+      "time_bucket_ms": 10,
+      "patterns": []
+    }
+  },
+  "raw_result": null,
+  "normalized_result": {
+    "manifest": {
+      "rea_version": "6.8.0",
+      "provider_version": "3",
+      "platform": "darwin",
+      "architecture": "arm64",
+      "pty_backend": "node-pty",
+      "started_at": "2026-11-30T21:42:27.457Z",
+      "completed_at": "2026-11-30T21:42:28.490Z",
+      "scenario": {
+        "executable": "/usr/bin/arch",
+        "arguments": [
+          "-arm64",
+          "/usr/bin/python3",
+          "scripts/reference-kernel-probe.py"
+        ],
+        "working_directory": "/Users/paul/Documents/ChatGPT/VoxSurfer Audio Plugin",
+        "environment": {},
+        "filesystem_observation_paths": [
+          "/Users/paul/Documents/ChatGPT/VoxSurfer Audio Plugin/scripts/reference-kernel-probe.py",
+          "/Users/paul/Documents/ChatGPT/VoxSurfer Audio Plugin/Source/RiderEngine.h",
+          "/Applications/Waves/Plug-Ins V16/Vocal Rider.bundle/Contents/MacOS/GenericMacArm.dylib"
+        ],
+        "terminal": {
+          "columns": 80,
+          "rows": 24,
+          "scrollback": 1000
+        },
+        "events": [],
+        "timeout_ms": 30000,
+        "idle_timeout_ms": 30000,
+        "settle_ms": 100,
+        "limits": {
+          "output_bytes": 50000,
+          "files": 12,
+          "file_bytes": 100000,
+          "processes": 1000,
+          "filesystem_depth": 16
+        },
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": true,
+          "time_bucket_ms": 10,
+          "patterns": []
+        },
+        "executable_sha256": "7c896f94f87af8fdc373c4490515d9831ed6bbc94bd82ddba075905b099d5903"
+      },
+      "comparison_contract": {
+        "working_directory": "/Users/paul/Documents/ChatGPT/VoxSurfer Audio Plugin",
+        "environment": {},
+        "ambient_environment": "unknown",
+        "filesystem_observation_paths": [
+          "/Users/paul/Documents/ChatGPT/VoxSurfer Audio Plugin/scripts/reference-kernel-probe.py",
+          "/Users/paul/Documents/ChatGPT/VoxSurfer Audio Plugin/Source/RiderEngine.h",
+          "/Applications/Waves/Plug-Ins V16/Vocal Rider.bundle/Contents/MacOS/GenericMacArm.dylib"
+        ],
+        "terminal": {
+          "columns": 80,
+          "rows": 24,
+          "scrollback": 1000
+        },
+        "events": [],
+        "timeout_ms": 30000,
+        "idle_timeout_ms": 30000,
+        "settle_ms": 100,
+        "limits": {
+          "output_bytes": 50000,
+          "files": 12,
+          "file_bytes": 100000,
+          "processes": 1000,
+          "filesystem_depth": 16
+        },
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": true,
+          "time_bucket_ms": 10,
+          "patterns": []
+        },
+        "terminal_observation_version": "deferred-rendered-journal-v1",
+        "pid_normalization_version": "sampled-identifiers-v2",
+        "port_normalization_version": "contextual-endpoints-v3",
+        "rendered_line_format": "trailing-spaces-trimmed-v1"
+      },
+      "full_scenario_sha256": "5b285c42221381f9c829c25cb093d38d4ffa2c3a36846abfe64ac281b20416ac",
+      "comparison_contract_sha256": "26c565f378fba2de4b022a1016ff8228654dc03a7db116b30909180889f69a35",
+      "selected_executable_sha256": "7c896f94f87af8fdc373c4490515d9831ed6bbc94bd82ddba075905b099d5903",
+      "executable_sha256": "7c896f94f87af8fdc373c4490515d9831ed6bbc94bd82ddba075905b099d5903",
+      "executable_identity": {
+        "state": "path_metadata_unchanged",
+        "reason": null
+      },
+      "normalization_sha256": "5c58aa1aa890197f15f9c59ef755d01120e6e07f356fa1ef2f20787e63b6fa87"
+    },
+    "normalization": {
+      "paths": false,
+      "pids": true,
+      "ports": true,
+      "time_bucket_ms": 10,
+      "patterns": []
+    },
+    "frames": [
+      {
+        "sequence": 0,
+        "at_ms": 800,
+        "data": "Reference samples: 144000; maximum absolute error: 9.68575478e-07; RMS error: 1.40959029e-07\r\nPASS recovered default mono kernel equations (3 seconds, gain steps and silence). Full wrapper and host behavior remain unverified.\r\n"
+      }
+    ],
+    "rendered_frames": [
+      {
+        "sequence": 0,
+        "at_ms": 800,
+        "columns": 80,
+        "rows": 24,
+        "cursor_x": 0,
+        "cursor_y": 4,
+        "active_buffer": "normal",
+        "lines": [
+          "Reference samples: 144000; maximum absolute error: 9.68575478e-07; RMS error: 1.",
+          "40959029e-07",
+          "PASS recovered default mono kernel equations (3 seconds, gain steps and silence)",
+          ". Full wrapper and host behavior remain unverified.",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "serialized_state": "Reference samples: 144000; maximum absolute error: 9.68575478e-07; RMS error: 1.40959029e-07\r\nPASS recovered default mono kernel equations (3 seconds, gain steps and silence). Full wrapper and host behavior remain unverified.\u001b[1B\u001b[51D"
+      }
+    ],
+    "interaction_events": [],
+    "exit": {
+      "code": 0,
+      "signal": 0,
+      "reason": "exited"
+    },
+    "settlement": {
+      "state": "quiesced",
+      "elapsed_ms": 190,
+      "cleanup_outcome": "not_required"
+    },
+    "process_samples": [
+      {
+        "at_ms": 190,
+        "pid": 1,
+        "parent_pid": 2,
+        "command": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python scripts/reference-kernel-probe.py",
+        "process_group_id": 1,
+        "session_id": null
+      },
+      {
+        "at_ms": 190,
+        "pid": 3,
+        "parent_pid": 1,
+        "command": "/Library/Developer/CommandLineTools/usr/bin/clang++ -arch arm64 -std=c++17 -O2 -I/Users/paul/Documents/ChatGPT/VoxSurfer Audio Plugin/Source /var/folders/5z/751qz9gd5_l8z_2w7gbvdb140000gn/T/voxsurfer-reference-4_wyth2h/render.cpp -o /var/folders/5z/751qz9gd5_l8z_2w7gbvdb140000gn/T/voxsurfer-reference-4_wyth2h/render",
+        "process_group_id": 1,
+        "session_id": null
+      },
+      {
+        "at_ms": 190,
+        "pid": 4,
+        "parent_pid": 3,
+        "command": "/Library/Developer/CommandLineTools/usr/bin/clang -cc1 -triple arm64-apple-macosx15.0.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -dumpdir /var/folders/5z/751qz9gd5_l8z_2w7gbvdb140000gn/T/voxsurfer-reference-4_wyth2h/render- -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name render.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -target-sdk-version=15.5 -fvisibility-inlines-hidden-static-local-var -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -target-cpu apple-m1 -target-feature +zcm -target-feature +zcz -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/paul/Documents/ChatGPT/VoxSurfer Audio Plugin -target-linker-version 1167.5 -fcoverage-compilation-dir=/Users/paul/Documents/ChatGPT/VoxSurfer Audio Plugin -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/17 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I /Users/paul/Documents/ChatGPT/VoxSurfer Audio Plugin/Source -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/bin/../include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/17/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -O2 -Wno-reorder-init-list -Wno-implicit-int-float-conversion -Wno-c99-designator -Wno-final-dtor-non-final-class -Wno-extra-semi-stmt -Wno-misleading-indentation -Wno-quoted-include-in-framework-header -Wno-implicit-fallthrough -Wno-enum-enum-conversion -Wno-enum-float-conversion -Wno-elaborated-enum-base -Wno-reserved-identifier -Wno-gnu-folding-constant -std=c++17 -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -fcolor-diagnostics -vectorize-loops -vectorize-slp -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o /var/folders/5z/751qz9gd5_l8z_2w7gbvdb140000gn/T/render-3c36f2.o -x c++ /var/folders/5z/751qz9gd5_l8z_2w7gbvdb140000gn/T/voxsurfer-reference-4_wyth2h/render.cpp",
+        "process_group_id": 1,
+        "session_id": null
+      },
+      {
+        "at_ms": 460,
+        "pid": 4,
+        "parent_pid": 3,
+        "command": "(clang)",
+        "process_group_id": 1,
+        "session_id": null
+      },
+      {
+        "at_ms": 520,
+        "pid": 5,
+        "parent_pid": 1,
+        "command": "/var/folders/5z/751qz9gd5_l8z_2w7gbvdb140000gn/T/voxsurfer-reference-4_wyth2h/render /var/folders/5z/751qz9gd5_l8z_2w7gbvdb140000gn/T/voxsurfer-reference-4_wyth2h/audio.bin",
+        "process_group_id": 1,
+        "session_id": null
+      },
+      {
+        "at_ms": 620,
+        "pid": 5,
+        "parent_pid": 1,
+        "command": "(render)",
+        "process_group_id": 1,
+        "session_id": null
+      }
+    ],
+    "filesystem_checkpoints": [
+      {
+        "name": "before",
+        "at_ms": 0,
+        "files": [
+          {
+            "path": "root_0:.",
+            "mode": 33188,
+            "size": 4949,
+            "type": "file",
+            "sha256": "5358af9f5b2ced0846c759091f4f6771985477db2a2cbb47f093c0122fff4269",
+            "symlink_target": null
+          },
+          {
+            "path": "root_1:.",
+            "mode": 33188,
+            "size": 8968,
+            "type": "file",
+            "sha256": "33df2f9915fae2b55e87ca375fe405f1341fda0974239c6e1ca5eae0acac56eb",
+            "symlink_target": null
+          },
+          {
+            "path": "root_2:.",
+            "mode": 33279,
+            "size": 33352,
+            "type": "file",
+            "sha256": "d40d97297a832bade19fd79216faa7765ee05f8a7d93a9cf2ff567a1524a40eb",
+            "symlink_target": null
+          }
+        ],
+        "effects": [],
+        "truncated": false
+      },
+      {
+        "name": "after_settlement",
+        "at_ms": 1033,
+        "files": [
+          {
+            "path": "root_0:.",
+            "mode": 33188,
+            "size": 4949,
+            "type": "file",
+            "sha256": "5358af9f5b2ced0846c759091f4f6771985477db2a2cbb47f093c0122fff4269",
+            "symlink_target": null
+          },
+          {
+            "path": "root_1:.",
+            "mode": 33188,
+            "size": 8968,
+            "type": "file",
+            "sha256": "33df2f9915fae2b55e87ca375fe405f1341fda0974239c6e1ca5eae0acac56eb",
+            "symlink_target": null
+          },
+          {
+            "path": "root_2:.",
+            "mode": 33279,
+            "size": 33352,
+            "type": "file",
+            "sha256": "d40d97297a832bade19fd79216faa7765ee05f8a7d93a9cf2ff567a1524a40eb",
+            "symlink_target": null
+          }
+        ],
+        "effects": [
+          {
+            "path": "root_0:.",
+            "status": "unchanged",
+            "before": {
+              "path": "root_0:.",
+              "mode": 33188,
+              "size": 4949,
+              "type": "file",
+              "sha256": "5358af9f5b2ced0846c759091f4f6771985477db2a2cbb47f093c0122fff4269",
+              "symlink_target": null
+            },
+            "after": {
+              "path": "root_0:.",
+              "mode": 33188,
+              "size": 4949,
+              "type": "file",
+              "sha256": "5358af9f5b2ced0846c759091f4f6771985477db2a2cbb47f093c0122fff4269",
+              "symlink_target": null
+            }
+          },
+          {
+            "path": "root_1:.",
+            "status": "unchanged",
+            "before": {
+              "path": "root_1:.",
+              "mode": 33188,
+              "size": 8968,
+              "type": "file",
+              "sha256": "33df2f9915fae2b55e87ca375fe405f1341fda0974239c6e1ca5eae0acac56eb",
+              "symlink_target": null
+            },
+            "after": {
+              "path": "root_1:.",
+              "mode": 33188,
+              "size": 8968,
+              "type": "file",
+              "sha256": "33df2f9915fae2b55e87ca375fe405f1341fda0974239c6e1ca5eae0acac56eb",
+              "symlink_target": null
+            }
+          },
+          {
+            "path": "root_2:.",
+            "status": "unchanged",
+            "before": {
+              "path": "root_2:.",
+              "mode": 33279,
+              "size": 33352,
+              "type": "file",
+              "sha256": "d40d97297a832bade19fd79216faa7765ee05f8a7d93a9cf2ff567a1524a40eb",
+              "symlink_target": null
+            },
+            "after": {
+              "path": "root_2:.",
+              "mode": 33279,
+              "size": 33352,
+              "type": "file",
+              "sha256": "d40d97297a832bade19fd79216faa7765ee05f8a7d93a9cf2ff567a1524a40eb",
+              "symlink_target": null
+            }
+          }
+        ],
+        "truncated": false
+      }
+    ],
+    "event_journal": [
+      {
+        "capture_order": 0,
+        "collection": "filesystem_checkpoints",
+        "index": 0
+      },
+      {
+        "capture_order": 1,
+        "collection": "process_samples",
+        "index": 0
+      },
+      {
+        "capture_order": 2,
+        "collection": "process_samples",
+        "index": 1
+      },
+      {
+        "capture_order": 3,
+        "collection": "process_samples",
+        "index": 2
+      },
+      {
+        "capture_order": 4,
+        "collection": "process_samples",
+        "index": 3
+      },
+      {
+        "capture_order": 5,
+        "collection": "process_samples",
+        "index": 4
+      },
+      {
+        "capture_order": 6,
+        "collection": "process_samples",
+        "index": 5
+      },
+      {
+        "capture_order": 7,
+        "collection": "frames",
+        "index": 0
+      },
+      {
+        "capture_order": 8,
+        "collection": "lifecycle",
+        "index": 0
+      },
+      {
+        "capture_order": 9,
+        "collection": "lifecycle",
+        "index": 1
+      },
+      {
+        "capture_order": 10,
+        "collection": "filesystem_checkpoints",
+        "index": 1
+      },
+      {
+        "capture_order": 11,
+        "collection": "rendered_frames",
+        "index": 0
+      }
+    ],
+    "files_before": [
+      {
+        "path": "root_0:.",
+        "mode": 33188,
+        "size": 4949,
+        "type": "file",
+        "sha256": "5358af9f5b2ced0846c759091f4f6771985477db2a2cbb47f093c0122fff4269",
+        "symlink_target": null
+      },
+      {
+        "path": "root_1:.",
+        "mode": 33188,
+        "size": 8968,
+        "type": "file",
+        "sha256": "33df2f9915fae2b55e87ca375fe405f1341fda0974239c6e1ca5eae0acac56eb",
+        "symlink_target": null
+      },
+      {
+        "path": "root_2:.",
+        "mode": 33279,
+        "size": 33352,
+        "type": "file",
+        "sha256": "d40d97297a832bade19fd79216faa7765ee05f8a7d93a9cf2ff567a1524a40eb",
+        "symlink_target": null
+      }
+    ],
+    "files_after": [
+      {
+        "path": "root_0:.",
+        "mode": 33188,
+        "size": 4949,
+        "type": "file",
+        "sha256": "5358af9f5b2ced0846c759091f4f6771985477db2a2cbb47f093c0122fff4269",
+        "symlink_target": null
+      },
+      {
+        "path": "root_1:.",
+        "mode": 33188,
+        "size": 8968,
+        "type": "file",
+        "sha256": "33df2f9915fae2b55e87ca375fe405f1341fda0974239c6e1ca5eae0acac56eb",
+        "symlink_target": null
+      },
+      {
+        "path": "root_2:.",
+        "mode": 33279,
+        "size": 33352,
+        "type": "file",
+        "sha256": "d40d97297a832bade19fd79216faa7765ee05f8a7d93a9cf2ff567a1524a40eb",
+        "symlink_target": null
+      }
+    ],
+    "filesystem_effects": [
+      {
+        "path": "root_0:.",
+        "status": "unchanged",
+        "before": {
+          "path": "root_0:.",
+          "mode": 33188,
+          "size": 4949,
+          "type": "file",
+          "sha256": "5358af9f5b2ced0846c759091f4f6771985477db2a2cbb47f093c0122fff4269",
+          "symlink_target": null
+        },
+        "after": {
+          "path": "root_0:.",
+          "mode": 33188,
+          "size": 4949,
+          "type": "file",
+          "sha256": "5358af9f5b2ced0846c759091f4f6771985477db2a2cbb47f093c0122fff4269",
+          "symlink_target": null
+        }
+      },
+      {
+        "path": "root_1:.",
+        "status": "unchanged",
+        "before": {
+          "path": "root_1:.",
+          "mode": 33188,
+          "size": 8968,
+          "type": "file",
+          "sha256": "33df2f9915fae2b55e87ca375fe405f1341fda0974239c6e1ca5eae0acac56eb",
+          "symlink_target": null
+        },
+        "after": {
+          "path": "root_1:.",
+          "mode": 33188,
+          "size": 8968,
+          "type": "file",
+          "sha256": "33df2f9915fae2b55e87ca375fe405f1341fda0974239c6e1ca5eae0acac56eb",
+          "symlink_target": null
+        }
+      },
+      {
+        "path": "root_2:.",
+        "status": "unchanged",
+        "before": {
+          "path": "root_2:.",
+          "mode": 33279,
+          "size": 33352,
+          "type": "file",
+          "sha256": "d40d97297a832bade19fd79216faa7765ee05f8a7d93a9cf2ff567a1524a40eb",
+          "symlink_target": null
+        },
+        "after": {
+          "path": "root_2:.",
+          "mode": 33279,
+          "size": 33352,
+          "type": "file",
+          "sha256": "d40d97297a832bade19fd79216faa7765ee05f8a7d93a9cf2ff567a1524a40eb",
+          "symlink_target": null
+        }
+      }
+    ],
+    "truncated": true,
+    "truncation_details": {
+      "raw_terminal": {
+        "budget_bytes": 50000,
+        "observed_bytes": 227,
+        "retained_bytes": 227,
+        "observed_frames": 1,
+        "retained_frames": 1
+      },
+      "rendered_terminal": {
+        "budget_bytes": 50000,
+        "observed_bytes": 457,
+        "retained_bytes": 457,
+        "observed_frames": 1,
+        "retained_frames": 1
+      },
+      "normalized_terminal": {
+        "budget_bytes": 50000,
+        "retained_bytes": 227,
+        "omitted_frames": 0
+      },
+      "filesystem_before": {
+        "files_limit": 12,
+        "depth_limit": 16,
+        "enumeration_truncated": false,
+        "enumeration_reasons": [],
+        "enumeration_omissions": [],
+        "unobserved_subtrees": [],
+        "hash_budget_bytes": 100000,
+        "hashed_bytes": 47269,
+        "hash_omissions": []
+      },
+      "filesystem_after": {
+        "files_limit": 12,
+        "depth_limit": 16,
+        "enumeration_truncated": false,
+        "enumeration_reasons": [],
+        "enumeration_omissions": [],
+        "unobserved_subtrees": [],
+        "hash_budget_bytes": 100000,
+        "hashed_bytes": 47269,
+        "hash_omissions": []
+      },
+      "process": {
+        "sample_limit": 1000,
+        "sampling_partial": true,
+        "retained_samples": 6,
+        "sample_limit_reached": false,
+        "sampling_failures": 1,
+        "first_sampling_failure": "Sampler shutdown interrupted an unfinished process observation; unexamined processes remain unknown",
+        "coverage": "sampled"
+      }
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "Process-tree sampling ended with an incomplete observation.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "Process sampling has incomplete observations: Sampler shutdown interrupted an unfinished process observation; unexamined processes remain unknown. See truncation_details.process."
+    ],
+    "residual_unknowns": [
+      {
+        "scope": "process",
+        "reason": "Process trees are sampled and may omit short-lived descendants."
+      },
+      {
+        "scope": "process",
+        "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+      },
+      {
+        "scope": "environment",
+        "reason": "Inherited host environment variables are not recorded."
+      },
+      {
+        "scope": "network",
+        "reason": "Network activity is not observed by this capture."
+      },
+      {
+        "scope": "process",
+        "reason": "Process sampling has incomplete observations: Sampler shutdown interrupted an unfinished process observation; unexamined processes remain unknown. See truncation_details.process."
+      }
+    ],
+    "cleanup": {
+      "owned_process_group": "verified",
+      "temporary_root": "removed"
+    }
+  },
+  "confidence": "observed",
+  "authority": "controlled-replay",
+  "environment": {
+    "id": "darwin-arm64",
+    "platform": "darwin",
+    "architecture": "arm64",
+    "isolation": "process"
+  },
+  "limitations": [
+    "Artifact identity is unavailable for this observation.",
+    "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+    "Process trees are sampled and may omit short-lived descendants.",
+    "Process-tree sampling ended with an incomplete observation.",
+    "Filesystem observations are before/after snapshots, not syscall traces.",
+    "Inherited host environment variables are not recorded and may affect results.",
+    "Process sampling has incomplete observations: Sampler shutdown interrupted an unfinished process observation; unexamined processes remain unknown. See truncation_details.process."
+  ],
+  "relationship_coverage": null,
+  "locations": [],
+  "evidence_links": []
+}

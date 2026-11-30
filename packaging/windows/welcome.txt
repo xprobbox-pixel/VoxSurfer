@@ -1,0 +1,10 @@
+VoxSurfer — automatic vocal level riding
+
+This installer adds the VoxSurfer standalone application and VST3 plug-in.
+
+The VST3 plug-in is installed into the standard 64-bit Common Files\VST3
+directory. Quit your audio applications before installing, then rescan plug-ins
+in your DAW after installation.
+
+This development installer is unsigned. Only install a build from a source
+you trust. Audio Unit is available in the macOS installer only.
