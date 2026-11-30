@@ -1,0 +1,7 @@
+.deps/
+build*/
+dist/
+.DS_Store
+*.user
+*.suo
+*.log
