@@ -2,16 +2,19 @@
   "Applications/VoxSurfer.app": {
     "architectures": "x86_64 arm64",
     "code_signature_valid": true,
+    "executable_sha256": "8f8020f65de89291c0bcdafea7b8da9e451c4d46f810c0852f612987f56dda81",
     "version": "0.1.0"
   },
   "Library/Audio/Plug-Ins/VST3/VoxSurfer.vst3": {
     "architectures": "x86_64 arm64",
     "code_signature_valid": true,
+    "executable_sha256": "8581006fc661743098201280cf00fb5d5a21e7f7a6def61ce93cc59f4f9e572e",
     "version": "0.1.0"
   },
   "Library/Audio/Plug-Ins/Components/VoxSurfer.component": {
     "architectures": "x86_64 arm64",
     "code_signature_valid": true,
+    "executable_sha256": "55b98aeea8d752667e52b5664cb2b8aa0dbad6f89654f2a7636b8b82151df01b",
     "version": "0.1.0"
   }
 }

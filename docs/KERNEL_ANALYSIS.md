@@ -90,12 +90,28 @@ arch -arm64 /usr/bin/python3 scripts/reference-kernel-probe.py
 ```
 
 The script loads the user's installed ARM64 kernel and supplies independently
-constructed default coefficients and initial states. It renders the same
-three-second mono sine sequence through VoxSurfer, including level changes and
-silence. On the inspected installation, 144,000 samples had maximum absolute
-error `9.68575478e-7` and RMS error `1.40959029e-7`.
+constructed coefficients and initial states for eight three-second scenarios.
+The same input sample arrays feed the native kernel and the C++ engine. The
+C++ engine processes blocks of 127 samples, while the reference receives each
+complete scenario in one call. Mono and stereo kernel entry points are exercised,
+including the reference's explicit sidechain channel descriptor.
 
-This is a narrow native-kernel comparison with supplied coefficients. It does
+| Scenario | Compared output samples | Maximum absolute error | RMS error |
+| --- | ---: | ---: | ---: |
+| Default mono, 48 kHz | 144,000 | 9.68575478e-7 | 1.40959029e-7 |
+| Fast mono, 48 kHz | 144,000 | 2.98023224e-7 | 2.55311450e-8 |
+| Active stereo, 48 kHz | 288,000 | 7.59959221e-7 | 5.72003238e-8 |
+| Mono with music sidechain, sensitivity +6 dB | 144,000 | 5.81145287e-7 | 1.19212614e-7 |
+| Stereo with stereo music sidechain, +6 dB | 288,000 | 8.94069672e-7 | 9.10289570e-8 |
+| Output trim −3 dB | 144,000 | 6.85453415e-7 | 9.97915153e-8 |
+| Asymmetric ride range −3/+9 dB | 144,000 | 9.53674316e-7 | 1.40972224e-7 |
+| Fast stereo with sidechain, 96 kHz, output +2 dB | 576,000 | 4.17232513e-7 | 7.49288965e-8 |
+
+All 1,872,000 compared output samples passed the probe's absolute error bound of
+`1e-5`. Signals contain level steps and a final silent vocal section; music
+sidechains also change level during the scenarios.
+
+These are bounded native-kernel comparisons with supplied coefficients. They do
 not establish complete waveform equivalence for all settings, the full Waves
 wrapper, automation timing, presets, or every sample rate. Manual/Read override
 and invalid-sample protection are independently implemented behavior; the
