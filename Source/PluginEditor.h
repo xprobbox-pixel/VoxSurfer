@@ -27,6 +27,8 @@ private:
     void panel(juce::Graphics&,juce::Rectangle<float>);
     VoxSurferProcessor& audioProcessor;
     VoxSurferLook look;
+    juce::Component canvas;
+    juce::Image logo;
     juce::Slider target, vocal, music, minRide, maxRide, rider, output, idle, spill;
     juce::TextButton slow{"SLOW"}, fast{"FAST"}, off{"OFF"}, write{"WRITE"}, read{"READ"}, bypass{"BYPASS"}, resetClip{"CLIP"};
     juce::ComboBox presets;

@@ -15,3 +15,7 @@ The subsequent Figma screenshot request failed because the connected Starter pla
 ## Native rendering
 
 Use an embedded Inter font for exact typography, subject to its font licence. Native system fallback will vary between macOS and Windows. Faders and knobs should be drawn at the current editor scale, with parameter hit regions and keyboard support independent of the decorative face. The Figma controls show representative static values; live metering and motor movement belong to the processor/editor implementation.
+
+## Logo and resize update
+
+The native plugin embeds the user-supplied `Assets/VoxSurfer-logo.png` at the top left, preserving its alpha and aspect ratio. The complete control canvas scales proportionally from 720×510 to 1920×1360 using the lower-right resize handle or a supporting host. Editor width is recalled in session state. Small/default/large native render checks pass. The Figma canvas predates this logo/resize addition; its connected plan quota still blocks further canvas edits.

@@ -62,14 +62,20 @@ void VoxSurferLook::drawLinearSlider(juce::Graphics& g,int x,int y,int w,int h,f
     }
 }
 void VoxSurferEditor::setup(juce::Slider& s,const char* id,juce::Slider::SliderStyle style) {
-    addAndMakeVisible(s);s.setName(id);s.setSliderStyle(style);
+    canvas.addAndMakeVisible(s);s.setName(id);s.setSliderStyle(style);
     s.setTextBoxStyle(juce::Slider::TextBoxBelow,false,76,25);s.setTextValueSuffix(" dB");
     s.setDoubleClickReturnValue(true,audioProcessor.parameters.getParameter(id)->convertFrom0to1(audioProcessor.parameters.getParameter(id)->getDefaultValue()));
     if(std::strcmp(id,"rider")!=0) attachments.push_back(std::make_unique<Attachment>(audioProcessor.parameters,id,s));
     else s.setRange(-12,12,.01);
 }
 VoxSurferEditor::VoxSurferEditor(VoxSurferProcessor& p):AudioProcessorEditor(p),audioProcessor(p) {
-    setLookAndFeel(&look); setSize(960,680);
+    setLookAndFeel(&look);
+    addAndMakeVisible(canvas);
+    logo=juce::ImageCache::getFromMemory(BinaryData::VoxSurferlogo_png,BinaryData::VoxSurferlogo_pngSize);
+    setResizable(true,true);
+    setResizeLimits(720,510,1920,1360);
+    getConstrainer()->setFixedAspectRatio(960.0/680.0);
+    setSize(p.editorWidth.load(),p.editorHeight.load());
     setup(target,"target",juce::Slider::LinearHorizontal);
     setup(vocal,"vocal",juce::Slider::RotaryHorizontalVerticalDrag);setup(music,"music",juce::Slider::RotaryHorizontalVerticalDrag);
     setup(minRide,"minimum",juce::Slider::LinearVertical);setup(maxRide,"maximum",juce::Slider::LinearVertical);
@@ -85,7 +91,7 @@ VoxSurferEditor::VoxSurferEditor(VoxSurferProcessor& p):AudioProcessorEditor(p),
     spill.setTooltip("Vocal detection floor. Raise this for stage spill or noisy recordings.");
     rider.setTooltip("Automatic rider. Drag to override; release to resume. Read mode follows host automation.");
     output.setTooltip("Post-rider output trim. This plugin does not limit peaks; watch the clip indicator.");
-    for(auto* b:{&slow,&fast,&off,&write,&read,&bypass,&resetClip}) { addAndMakeVisible(b);b->setClickingTogglesState(false); }
+    for(auto* b:{&slow,&fast,&off,&write,&read,&bypass,&resetClip}) { canvas.addAndMakeVisible(b);b->setClickingTogglesState(false); }
     slow.onClick=[this]{audioProcessor.set("fast",0);}; fast.onClick=[this]{audioProcessor.set("fast",1);};
     off.onClick=[this]{audioProcessor.set("automation",0);};write.onClick=[this]{audioProcessor.set("automation",1);};read.onClick=[this]{audioProcessor.set("automation",2);};
     bypass.onClick=[this]{audioProcessor.set("bypass",audioProcessor.value("bypass")>.5f?0.f:1.f);};
@@ -108,7 +114,7 @@ VoxSurferEditor::VoxSurferEditor(VoxSurferProcessor& p):AudioProcessorEditor(p),
     rider.onDragEnd=[this]{riderAttachment->endGesture();audioProcessor.touching=false;};
     minRide.onValueChange=[this]{ if(minRide.isMouseButtonDown() && minRide.getValue()>maxRide.getValue()-1)maxRide.setValue(minRide.getValue()+1); };
     maxRide.onValueChange=[this]{ if(maxRide.isMouseButtonDown() && maxRide.getValue()<minRide.getValue()+1)minRide.setValue(maxRide.getValue()-1); };
-    addAndMakeVisible(presets);for(int n=0;n<4;++n)presets.addItem(audioProcessor.getProgramName(n),n+1);
+    canvas.addAndMakeVisible(presets);for(int n=0;n<4;++n)presets.addItem(audioProcessor.getProgramName(n),n+1);
     presets.setSelectedId(p.getCurrentProgram()+1,juce::dontSendNotification);
     presets.onChange=[this]{audioProcessor.setCurrentProgram(presets.getSelectedId()-1);};
     startTimerHz(30);timerCallback();
@@ -119,6 +125,9 @@ VoxSurferEditor::~VoxSurferEditor(){
     audioProcessor.touching=false;setLookAndFeel(nullptr);
 }
 void VoxSurferEditor::resized() {
+    canvas.setBounds(0,0,960,680);
+    canvas.setTransform(juce::AffineTransform::scale(juce::jmin(static_cast<float>(getWidth())/960.0f,static_cast<float>(getHeight())/680.0f)));
+    audioProcessor.editorWidth=getWidth();audioProcessor.editorHeight=getHeight();
     presets.setBounds(618,36,198,34);bypass.setBounds(832,36,96,34);
     target.setBounds(210,123,570,54);
     vocal.setBounds(47,251,100,123);music.setBounds(155,251,100,123);
@@ -139,8 +148,10 @@ void VoxSurferEditor::panel(juce::Graphics& g,juce::Rectangle<float> r) {
 }
 void VoxSurferEditor::paint(juce::Graphics& g) {
     g.fillAll(bg);
-    text(g,"VOXSURFER",32,29,300,40,30,ink,true);
-    text(g,"AUTOMATIC VOCAL RIDER",34,72,380,16,10,muted,true);
+    g.addTransform(juce::AffineTransform::scale(juce::jmin(static_cast<float>(getWidth())/960.0f,static_cast<float>(getHeight())/680.0f)));
+    if(logo.isValid())g.drawImageWithin(logo,30,6,184,92,juce::RectanglePlacement::centred|juce::RectanglePlacement::onlyReduceInSize);
+    text(g,"VOCAL LEVEL RIDER",238,30,350,24,17,ink,true);
+    text(g,"AUTOMATIC GAIN CONTROL",239,60,340,16,10,muted,true);
     panel(g,{32,104,896,88});panel(g,{32,208,240,368});panel(g,{288,208,400,368});panel(g,{704,208,224,368});panel(g,{32,592,896,56});
     text(g,"TARGET",52,120,150,22,11,muted,true);
     text(g,juce::String(audioProcessor.value("target"),1)+" dBFS",52,146,150,25,20,mint,true);
@@ -181,7 +192,7 @@ void VoxSurferEditor::paint(juce::Graphics& g) {
     text(g,audioProcessor.sidechainConnected?"MUSIC SIDECHAIN CONNECTED":"MUSIC SIDECHAIN OPTIONAL",460,610,270,20,9,audioProcessor.sidechainConnected?mint:muted,true);
     text(g,"44.1 - 192 kHz",752,610,152,20,10,muted,false,juce::Justification::centredRight);
     text(g,"VOXSURFER  /  0.1.0",34,655,350,15,8,muted);
-    text(g,"DOUBLE-CLICK TO RESET",680,655,246,15,8,muted,false,juce::Justification::centredRight);
+    text(g,"DOUBLE-CLICK TO RESET / DRAG CORNER TO RESIZE",585,655,327,15,8,muted,false,juce::Justification::centredRight);
     if(audioProcessor.value("bypass")>.5f) text(g,"BYPASSED",790,173,115,14,9,amber,true,juce::Justification::centred);
 }
 void VoxSurferEditor::timerCallback() {

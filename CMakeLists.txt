@@ -29,7 +29,7 @@ set(VOXSURFER_FORMATS VST3 Standalone)
 if(APPLE)
   list(APPEND VOXSURFER_FORMATS AU)
 endif()
-juce_add_binary_data(VoxSurferAssets SOURCES Assets/Inter-Regular.ttf Assets/Inter-Bold.ttf)
+juce_add_binary_data(VoxSurferAssets SOURCES Assets/Inter-Regular.ttf Assets/Inter-Bold.ttf Assets/VoxSurfer-logo.png)
 juce_add_plugin(VoxSurfer
   COMPANY_NAME "VoxSurfer"
   BUNDLE_ID "audio.voxsurfer.plugin"

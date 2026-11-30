@@ -10,7 +10,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout VoxSurferProcessor::layout()
     };
     number("target", "Target", -42, 0, -21);
     number("vocal", "Vocal sensitivity", -12, 12, 0);
-    number("music", "Music sensitivity", -12, 12, 0);
+    number("music", "Music sensitivity", -12.1f, 12, 0);
     number("minimum", "Range minimum", -12, 11, -6);
     number("maximum", "Range maximum", -11, 12, 6);
     number("idle", "Idle position", -12, 12, 0);
@@ -89,19 +89,22 @@ const juce::String VoxSurferProcessor::getProgramName(int n) {
 }
 void VoxSurferProcessor::setCurrentProgram(int n) {
     currentProgram=juce::jlimit(0,3,n);
-    const float presets[4][7]={{-21,0,0,-6,6,0,0},{-23,-2,-6,-3,3,0,0},{-18,2,2,-6,8,0,1},{-20,4,-12,-8,8,0,0}};
+    const float presets[4][7]={{-21,0,0,-6,6,0,0},{-23,-2,-6,-3,3,0,0},{-18,2,2,-6,8,0,1},{-20,4,-12.1f,-8,8,0,0}};
     const char* ids[]={"target","vocal","music","minimum","maximum","output","fast"};
     for(int i=0;i<7;++i) set(ids[i],presets[currentProgram.load()][i]);
     set("idle",0); set("rider",0); set("spill",-48); set("automation",0);
 }
 void VoxSurferProcessor::getStateInformation(juce::MemoryBlock& data) {
     auto state=parameters.copyState(); state.setProperty("program",currentProgram.load(),nullptr);
+    state.setProperty("editorWidth",editorWidth.load(),nullptr);state.setProperty("editorHeight",editorHeight.load(),nullptr);
     if(auto xml=state.createXml()) copyXmlToBinary(*xml,data);
 }
 void VoxSurferProcessor::setStateInformation(const void* data,int bytes) {
     if(auto xml=getXmlFromBinary(data,bytes)) if(xml->hasTagName(parameters.state.getType())) {
         auto state=juce::ValueTree::fromXml(*xml);
         currentProgram=juce::jlimit(0,3,static_cast<int>(state.getProperty("program",0)));
+        editorWidth=juce::jlimit(720,1920,static_cast<int>(state.getProperty("editorWidth",960)));
+        editorHeight=static_cast<int>(std::round(editorWidth.load()*680.0/960.0));
         parameters.replaceState(state);
     }
 }

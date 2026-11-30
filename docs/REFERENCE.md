@@ -14,7 +14,7 @@ REA Mach-O evidence `ev_8aea3ca654da575fc01894fa9eeb06501ec1bda4e8ca79ab734b4980
 |---|---|---|---|
 | Target | -42 to 0 dB | -21 | Same |
 | Vocal sensitivity | -12 to +12 dB | 0 | Same |
-| Music sensitivity | -12.1 to +12 dB (manual: -12 to +12) | 0 | -12 to +12 |
+| Music sensitivity | -12.1 to +12 dB (manual: -12 to +12) | 0 | Same, including -12.1 Off sentinel |
 | Range min | -12 to +11 dB | -6 | Same |
 | Range max | -11 to +12 dB | +6 | Same, at least 1 dB separation |
 | Rider | -12 to +12 dB | 0 | Same |
@@ -24,21 +24,21 @@ REA Mach-O evidence `ev_8aea3ca654da575fc01894fa9eeb06501ec1bda4e8ca79ab734b4980
 | Response | Slow/Fast | Slow | Same choices |
 | Automation | Off/Write/Read | Off | Same modes, Write sampled at 50 Hz |
 
-Detector resource defaults include 100 Hz/6500 Hz weighting frequencies, 10/1009 ms vocal RMS attack/release, 105/2013 ms music attack/release, 50 ms parking hold and 1205 ms parking time. These are declarations. Their exact topology, gain laws, mode mapping and effective runtime behavior remain unknown.
+Detector resource defaults include 100 Hz/6500 Hz weighting frequencies, 10/1009 ms vocal RMS attack/release, 105/2013 ms music attack/release, 50 ms parking hold and 1205 ms parking time. These declarations alone do not establish runtime behavior. Instruction-level inspection subsequently resolved weighting topology, response overrides and gain equations; see KERNEL_ANALYSIS.md.
 
 ## Independent design decisions
 
-VoxSurfer uses a first-order band-limited linked power detector, asymmetric envelope smoothing, sensitivity-adjusted absolute voice threshold, 50 ms activity hold, smoothed bounded gain correction and 1205 ms idle parking. Music adaptation compares its envelope with a slowly adapting baseline and weights the offset by Music sensitivity. Fast and Slow use independent chosen smoothing times. Only the gain multiplies audible samples; filters operate in the detector. Mono and stereo share the same algorithm. Invalid samples are sanitized; finite bypass samples remain bit exact.
+The reference native kernel and named setup functions were subsequently inspected at instruction level. VoxSurfer now follows their stereo arithmetic averaging, two shelf-weighting stages per detector, multiplicative vocal/music envelopes, relative vocal activity threshold, shifted linear gain controller, per-sample slew limits and response-dependent parking. Details, addresses, coefficients and the controlled kernel comparison are in [KERNEL_ANALYSIS.md](KERNEL_ANALYSIS.md). Filters act only on detection; one shared gain multiplies the unfiltered audible channels. Manual/Read gestures and host integration are implemented independently.
 
 The Figma interface uses original vector layers, tokenized graphite surfaces, raised knobs/faders and mint indicators. It preserves functional control groupings in a 960×680 landscape layout instead of copying the original portrait skin or distributing Waves artwork.
 
 ## Unresolved equivalence
 
-- DSP decompilation was not completed: Ghidra is not configured; no recovery of the proprietary riding algorithm is claimed.
-- No controlled reference audio captures, DAW automation recordings, or null/comparison tests against Waves were performed.
+- Ghidra decompilation was not used. DSP equations were recovered from native instruction-level inspection; all wrapper, UI and host behavior was not reconstructed.
+- A controlled default mono kernel comparison was performed using independently supplied coefficients. Full Waves-hosted speech, sidechain and automation comparisons remain unperformed.
 - Sensitivity, weighting, transient timing, idle behavior and music adaptation can differ audibly from the reference.
 - No original preset set, WaveShell integration, SoundGrid, AAX or copy protection is implemented.
 - Figma structural readback passed; its screenshot export was blocked by the connected account's MCP quota.
 - macOS and Windows installers are development builds without distribution certificates. Windows and DAW validation status is recorded in `docs/VALIDATION.md`.
 
-This is a working independent vocal rider, not a verified like-for-like or sample-identical reconstruction. Future parity work should use the licensed reference in a DAW with controlled speech, silence, bursts, changing music and automation, measuring gain curves at identical settings.
+This is an independent vocal rider with a closely matched default mono kernel test, not a verified sample-identical reconstruction of every product mode. Future parity work should use the licensed reference in a DAW with controlled speech, silence, bursts, changing music and automation, measuring gain curves at identical settings.

@@ -28,6 +28,7 @@ public:
     juce::AudioProcessorValueTreeState parameters;
     std::atomic<float> inputDb{-100}, outputDb{-100}, musicDb{-100}, rideDb{0};
     std::atomic<bool> active{false}, clip{false}, touching{false}, sidechainConnected{false};
+    std::atomic<int> editorWidth{960}, editorHeight{680};
     float value(const char* id) const {
         for (size_t i=0;i<parameterIds.size();++i)
             if (std::strcmp(id,parameterIds[i])==0) return rawParameters[i]->load();
