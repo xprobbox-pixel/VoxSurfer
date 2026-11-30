@@ -2,8 +2,11 @@ name: Build and package VoxSurfer
 
 on:
   push:
-  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: voxsurfer-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
